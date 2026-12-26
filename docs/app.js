@@ -756,6 +756,9 @@
           const cat = card.getAttribute('data-product-category');
           const match = selected === 'all' || cat === selected;
           card.classList.toggle('is-hidden', !match);
+          if (match) {
+            card.classList.add('is-revealed');
+          }
         });
       });
     });
@@ -815,6 +818,206 @@
     }
   }
 
+  /* Editorial Scroll Animations, Progress Hairline & Smooth Parallax */
+  function initScrollAnimations() {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Reading progress hairline pinned under the header
+    const progressEl = document.createElement('div');
+    progressEl.className = 'scroll-progress';
+    progressEl.setAttribute('aria-hidden', 'true');
+    progressEl.innerHTML = '<div class="scroll-progress__bar" id="scroll-progress-bar"></div>';
+    document.body.appendChild(progressEl);
+    const progressBar = document.getElementById('scroll-progress-bar');
+
+    // 2. Gentle Scroll Cue on Home Hero
+    const homeHero = document.querySelector('.hero-home');
+    let scrollCue = null;
+    if (homeHero) {
+      scrollCue = document.createElement('a');
+      scrollCue.href = '#signature-creations';
+      scrollCue.className = 'hero-scroll-cue';
+      scrollCue.setAttribute('aria-label', 'Scroll to explore');
+      scrollCue.innerHTML = '<span>Scroll</span><span class="hero-scroll-cue__line"></span>';
+      homeHero.appendChild(scrollCue);
+    }
+
+    if (prefersReduced) {
+      return;
+    }
+
+    document.documentElement.classList.add('has-scroll-anim');
+
+    // Tag semantic elements automatically across all 4 pages
+    const tagReveal = (selector, type, staggerMs) => {
+      document.querySelectorAll(selector).forEach((el, idx) => {
+        if (el.hasAttribute('data-reveal')) return;
+        el.setAttribute('data-reveal', type || 'up');
+        if (staggerMs) {
+          const delay = (idx % 4) * staggerMs;
+          el.style.setProperty('--reveal-delay', `${delay}ms`);
+        }
+      });
+    };
+
+    // Media curtain reveals
+    tagReveal('.framed-photo, .plain-photo, .contact-photo', 'media', 0);
+    document.querySelectorAll('.dual-photos__item').forEach((el, idx) => {
+      el.setAttribute('data-reveal', 'media');
+      el.style.setProperty('--reveal-delay', `${idx * 140}ms`);
+    });
+
+    // Editorial copy & headers
+    tagReveal('.section-header', 'up', 0);
+    tagReveal('.editorial-body', 'up', 80);
+    tagReveal('.cta-banner .container', 'scale', 0);
+    tagReveal('.atelier-card', 'up', 80);
+    tagReveal('.inquiry-card', 'up', 140);
+    tagReveal('.site-footer .footer-grid > div', 'up', 90);
+
+    // Staggered cards & lists
+    document.querySelectorAll('.product-grid').forEach((grid) => {
+      grid.querySelectorAll('.product-card').forEach((card, idx) => {
+        card.setAttribute('data-reveal', 'up');
+        card.style.setProperty('--reveal-delay', `${(idx % 2) * 110}ms`);
+      });
+    });
+
+    document.querySelectorAll('.promise-card').forEach((card, idx) => {
+      card.setAttribute('data-reveal', 'up');
+      card.style.setProperty('--reveal-delay', `${idx * 95}ms`);
+    });
+
+    document.querySelectorAll('.ritual-card').forEach((card, idx) => {
+      card.setAttribute('data-reveal', 'up');
+      card.style.setProperty('--reveal-delay', `${idx * 115}ms`);
+    });
+
+    document.querySelectorAll('.pairing-item').forEach((item, idx) => {
+      item.setAttribute('data-reveal', 'up');
+      item.style.setProperty('--reveal-delay', `${(idx % 2) * 100}ms`);
+    });
+
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+
+    // Immediately reveal elements already within viewport on initial load
+    const revealVisibleNow = () => {
+      const vh = window.innerHeight || 900;
+      revealEls.forEach((el) => {
+        if (el.classList.contains('is-revealed')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.94 && rect.bottom > 0) {
+          el.classList.add('is-revealed');
+        }
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: '0px 0px -6% 0px',
+        }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-revealed'));
+    }
+
+    // Trigger page hero flanked eyebrows right away
+    document.querySelectorAll('.page-hero .eyebrow--flanked').forEach((el) => {
+      el.classList.add('is-revealed');
+    });
+    requestAnimationFrame(revealVisibleNow);
+
+    // 3. Single rAF-throttled scroll loop: Progress bar + Hero & Dual-Photo Parallax
+    const heroBgImg = document.querySelector('.hero-home__bg img');
+    const heroContent = document.querySelector('.hero-home__content');
+    const dualPhotoItems = Array.from(document.querySelectorAll('.dual-photos__item'));
+    let ticking = false;
+
+    const updateOnScroll = () => {
+      ticking = false;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        progressEl.classList.toggle('is-active', scrollY > 18);
+      }
+
+      // Hide hero scroll cue once user starts scrolling
+      if (scrollCue) {
+        scrollCue.classList.toggle('is-hidden', scrollY > 70);
+      }
+
+      // Subtle Home Hero depth parallax
+      if (homeHero && heroBgImg) {
+        const heroHeight = homeHero.offsetHeight || 680;
+        if (scrollY <= heroHeight + 120) {
+          const shift = scrollY * 0.24;
+          heroBgImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+          if (heroContent) {
+            const contentShift = scrollY * 0.1;
+            const fade = Math.max(1 - scrollY / (heroHeight * 0.92), 0.15);
+            heroContent.style.transform = `translate3d(0, ${contentShift.toFixed(1)}px, 0)`;
+            heroContent.style.opacity = fade.toFixed(3);
+          }
+        }
+      }
+
+      // Subtle opposing vertical drift on Our Story dual photos (desktop only)
+      if (dualPhotoItems.length === 2 && window.innerWidth > 780) {
+        if (
+          dualPhotoItems[0].classList.contains('is-revealed') &&
+          !dualPhotoItems[0].dataset.parallaxScheduled
+        ) {
+          dualPhotoItems[0].dataset.parallaxScheduled = '1';
+          setTimeout(() => {
+            dualPhotoItems.forEach((item) => item.classList.add('is-parallax-ready'));
+          }, 1150);
+        }
+        if (dualPhotoItems[0].classList.contains('is-parallax-ready')) {
+          const rect = dualPhotoItems[0].parentElement.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          if (rect.top < vh && rect.bottom > 0) {
+            const ratio = (vh - rect.top) / (vh + rect.height) - 0.5;
+            const offset = ratio * 22;
+            dualPhotoItems[0].style.transform = `translate3d(0, ${(-offset).toFixed(1)}px, 0)`;
+            dualPhotoItems[1].style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+          }
+        }
+      }
+
+      // Safety sweep near bottom of page so footer/bottom cards are always revealed
+      if (progress > 0.92) {
+        revealEls.forEach((el) => el.classList.add('is-revealed'));
+      }
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    updateOnScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+
   /* Initialize Everything on DOMReady */
   document.addEventListener('DOMContentLoaded', () => {
     injectOverlays();
@@ -824,5 +1027,6 @@
     initMobileNav();
     initMenuFilters();
     initInquiryForm();
+    initScrollAnimations();
   });
 })();

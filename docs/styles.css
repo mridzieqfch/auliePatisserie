@@ -1985,6 +1985,260 @@ select.form-control {
   background-color: var(--champagne);
 }
 
+/* Header scroll reading progress bar */
+.scroll-progress {
+  position: fixed;
+  top: calc(var(--header-height) - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 95;
+  pointer-events: none;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.scroll-progress.is-active {
+  opacity: 1;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--champagne) 0%, var(--burgundy) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL & EDITORIAL MOTION SYSTEM
+   Progressive enhancement: active only when html.has-scroll-anim is set
+   ========================================================================== */
+.has-scroll-anim [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.has-scroll-anim [data-reveal='left'] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.has-scroll-anim [data-reveal='right'] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.has-scroll-anim [data-reveal='scale'] {
+  transform: translate3d(0, 22px, 0) scale(0.965);
+}
+
+.has-scroll-anim [data-reveal='media'] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  clip-path: inset(7% 0 0 0 round 20px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform, clip-path;
+}
+
+.has-scroll-anim [data-reveal='media'] img {
+  transform: scale(1.09);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.has-scroll-anim [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.has-scroll-anim [data-reveal='media'].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0 0 round 20px);
+}
+
+.has-scroll-anim [data-reveal='media'].is-revealed img {
+  transform: scale(1);
+}
+
+/* Keep hover zoom crisp on dual photos after reveal */
+.dual-photos__item.is-revealed:hover img {
+  transform: scale(1.04);
+}
+
+.has-scroll-anim .dual-photos__item.is-parallax-ready {
+  transition: none;
+}
+
+/* Decorative hairline draw animation */
+.has-scroll-anim .editorial-divider {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+}
+
+.has-scroll-anim .is-revealed .editorial-divider {
+  transform: scaleX(1);
+}
+
+/* Subtle champagne line expand on hero eyebrows */
+.has-scroll-anim .eyebrow--flanked::before,
+.has-scroll-anim .eyebrow--flanked::after {
+  transform: scaleX(0);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.has-scroll-anim .eyebrow--flanked::before {
+  transform-origin: right center;
+}
+
+.has-scroll-anim .eyebrow--flanked::after {
+  transform-origin: left center;
+}
+
+.has-scroll-anim .is-revealed .eyebrow--flanked::before,
+.has-scroll-anim .is-revealed .eyebrow--flanked::after,
+.has-scroll-anim .eyebrow--flanked.is-revealed::before,
+.has-scroll-anim .eyebrow--flanked.is-revealed::after {
+  transform: scaleX(1);
+}
+
+/* Subtle Hero entrance choreography */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.has-scroll-anim .hero-home__content > *,
+.has-scroll-anim .page-hero .container > * {
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.has-scroll-anim .hero-home__content > *:nth-child(1),
+.has-scroll-anim .page-hero .container > *:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.has-scroll-anim .hero-home__content > *:nth-child(2),
+.has-scroll-anim .page-hero .container > *:nth-child(2) {
+  animation-delay: 190ms;
+}
+
+.has-scroll-anim .hero-home__content > *:nth-child(3),
+.has-scroll-anim .page-hero .container > *:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.has-scroll-anim .hero-home__content > *:nth-child(4),
+.has-scroll-anim .page-hero .container > *:nth-child(4) {
+  animation-delay: 410ms;
+}
+
+/* Gentle scroll cue on Home Hero */
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 250, 244, 0.72);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: opacity 0.4s ease, color var(--transition);
+}
+
+.hero-scroll-cue:hover {
+  color: var(--champagne-light);
+}
+
+.hero-scroll-cue__line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, rgba(229, 207, 176, 0.85) 0%, rgba(229, 207, 176, 0) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-cue__line::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background-color: #ffffff;
+  animation: scrollCueDrop 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes scrollCueDrop {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(42px);
+    opacity: 0;
+  }
+}
+
+.hero-scroll-cue.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Smooth GPU hint for parallax hero background */
+.hero-home__bg img {
+  will-change: transform;
+}
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .has-scroll-anim [data-reveal],
+  .has-scroll-anim [data-reveal='media'],
+  .has-scroll-anim [data-reveal='media'] img,
+  .has-scroll-anim .editorial-divider,
+  .has-scroll-anim .hero-home__content > *,
+  .has-scroll-anim .page-hero .container > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-scroll-cue__line::after {
+    animation: none !important;
+  }
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
