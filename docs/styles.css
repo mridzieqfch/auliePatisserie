@@ -2240,14 +2240,536 @@ select.form-control {
 }
 
 /* ==========================================================================
+   3D ATELIER KITCHEN PAGE & HOME TEASER SECTION
+   ========================================================================== */
+.page-hero--atelier {
+  padding: 58px 0 46px;
+}
+
+.atelier-stage-section {
+  padding: 44px 0 80px;
+}
+
+.atelier-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.atelier-station-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.atelier-station-pills .filter-pill {
+  padding: 9px 16px;
+  font-size: 10px;
+}
+
+.atelier-mood-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+}
+
+.mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink-body);
+  transition: all var(--transition);
+}
+
+.mood-pill:hover {
+  color: var(--burgundy);
+}
+
+.mood-pill.is-active {
+  background-color: var(--burgundy);
+  color: #ffffff;
+}
+
+.mood-pill--orbit {
+  border-left: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  margin-left: 2px;
+}
+
+.atelier-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(300px, 0.88fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.atelier-canvas-card {
+  position: relative;
+  background-color: #f4eee4;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.atelier-status-bar {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 252, 247, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(213, 191, 160, 0.5);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-dark);
+  pointer-events: none;
+}
+
+.atelier-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--burgundy);
+  box-shadow: 0 0 0 4px rgba(107, 29, 46, 0.16);
+}
+
+.atelier-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  min-height: 420px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.atelier-3d-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.atelier-3d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #f4eee4;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: opacity 0.45s ease;
+}
+
+.atelier-3d-loading.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.atelier-spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--champagne-line);
+  border-top-color: var(--burgundy);
+  animation: atelierSpin 0.85s linear infinite;
+}
+
+@keyframes atelierSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.atelier-pins-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atelier-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 252, 247, 0.94);
+  border: 1px solid rgba(107, 29, 46, 0.28);
+  box-shadow: 0 6px 18px rgba(47, 29, 27, 0.16);
+  backdrop-filter: blur(6px);
+  color: var(--ink-dark);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease,
+    padding 0.26s ease, gap 0.26s ease;
+  will-change: transform, opacity;
+}
+
+.atelier-pin:hover,
+.atelier-pin.is-active {
+  gap: 7px;
+  padding: 4px 12px 4px 5px;
+}
+
+.atelier-pin__num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--burgundy);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.atelier-pin__label {
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.3s ease, opacity 0.25s ease, margin 0.25s ease;
+}
+
+.atelier-pin:hover .atelier-pin__label,
+.atelier-pin.is-active .atelier-pin__label {
+  max-width: 185px;
+  opacity: 1;
+  margin-right: 4px;
+}
+
+.atelier-pin.is-active {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #ffffff;
+  z-index: 8;
+}
+
+.atelier-pin.is-active .atelier-pin__num {
+  background-color: var(--champagne);
+  color: var(--ink-dark);
+}
+
+.atelier-hint-bar {
+  padding: 11px 18px;
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Station Inspector Sidebar */
+.atelier-inspector {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  padding: 32px 30px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.atelier-inspector__title {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.16;
+  color: var(--ink-dark);
+  margin-top: 10px;
+}
+
+.atelier-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--border-subtle);
+}
+
+.atelier-metric__label {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.atelier-metric__value {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.atelier-inspector__desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-body);
+  margin-top: 20px;
+}
+
+.atelier-highlights {
+  list-style: none;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.atelier-highlights li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-dark);
+}
+
+.atelier-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--champagne-hover);
+}
+
+.atelier-inspector__actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Daily Batch Timeline Grid */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.timeline-card {
+  text-align: left;
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--burgundy);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.timeline-card__time {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--burgundy-accent);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+
+.timeline-card__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink-dark);
+  margin-bottom: 8px;
+}
+
+.timeline-card__copy {
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--ink-body);
+  flex: 1;
+}
+
+.timeline-card__link {
+  margin-top: 18px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+/* Home Page 3D Atelier Kitchen Teaser Banner */
+.atelier-teaser-card {
+  background: linear-gradient(135deg, #2d141a 0%, #591827 55%, #3f131d 100%);
+  border-radius: var(--radius-xl);
+  padding: 48px 52px;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 44px;
+  box-shadow: 0 22px 54px rgba(47, 29, 27, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.atelier-teaser-card::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(213, 191, 160, 0.22) 0%, rgba(213, 191, 160, 0) 70%);
+  pointer-events: none;
+}
+
+.atelier-teaser__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.4vw, 2.95rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #ffffff;
+  margin-top: 14px;
+}
+
+.atelier-teaser__copy {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: rgba(255, 248, 240, 0.82);
+  margin-top: 16px;
+  max-width: 490px;
+}
+
+.atelier-teaser__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.atelier-teaser__stations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.teaser-station-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(229, 207, 176, 0.2);
+  backdrop-filter: blur(6px);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.teaser-station-row:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: translateX(4px);
+}
+
+.teaser-station-row__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.teaser-station-row__num {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-dark);
+  background-color: var(--champagne);
+  border-radius: var(--radius-pill);
+  padding: 3px 8px;
+}
+
+.teaser-station-row__name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.teaser-station-row__meta {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--champagne-light);
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 980px) {
   .editorial-split,
   .editorial-split--story-bottom,
-  .contact-grid {
+  .contact-grid,
+  .atelier-workspace,
+  .atelier-teaser-card {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
+  }
+
+  .atelier-3d-stage {
+    height: 440px;
+  }
+
+  .timeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .promise-grid {
@@ -2315,8 +2837,18 @@ select.form-control {
     padding: 54px 0 48px;
   }
 
-  .promise-grid {
+  .promise-grid,
+  .timeline-grid {
     grid-template-columns: 1fr;
+  }
+
+  .atelier-teaser-card {
+    padding: 32px 24px;
+  }
+
+  .atelier-3d-stage {
+    height: 360px;
+    min-height: 320px;
   }
 
   .dual-photos {

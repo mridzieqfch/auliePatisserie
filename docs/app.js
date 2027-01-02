@@ -899,6 +899,13 @@
       item.style.setProperty('--reveal-delay', `${(idx % 2) * 100}ms`);
     });
 
+    document.querySelectorAll('.timeline-card').forEach((card, idx) => {
+      card.setAttribute('data-reveal', 'up');
+      card.style.setProperty('--reveal-delay', `${idx * 90}ms`);
+    });
+
+    tagReveal('.atelier-teaser-card', 'scale', 0);
+
     const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
 
     // Immediately reveal elements already within viewport on initial load
@@ -1017,6 +1024,14 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
   }
+
+  /* Expose shared interactive helpers for 3D Atelier & sub-modules */
+  window.AulieApp = {
+    openProductModal,
+    openBagDrawer,
+    addToBag,
+    showToast,
+  };
 
   /* Initialize Everything on DOMReady */
   document.addEventListener('DOMContentLoaded', () => {

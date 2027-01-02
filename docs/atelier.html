@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Atelier Kitchen — AULIÉ PATISSERIE</title>
+  <meta name="description" content="Explore the interactive 3D AULIÉ PATISSERIE Atelier Kitchen in Duri Kosambi, Jakarta Barat — orbit 360°, inspect our 24-hour proofing cabinet, stone deck oven, glazing island, and coffret bar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="AULIÉ PATISSERIE Home">
+        <svg class="brand-logo__bow" viewBox="0 0 36 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 12C14.5 6.5 5 5.2 4.5 10.5C4 14.8 11.5 15.2 18 12Z" />
+          <path d="M18 12C21.5 6.5 31 5.2 31.5 10.5C32 14.8 24.5 15.2 18 12Z" />
+          <path d="M17.2 12.6L12.5 22" />
+          <path d="M18.8 12.6L23.5 22" />
+        </svg>
+        <span class="brand-logo__wordmark">
+          <span class="brand-logo__name">AULIÉ</span>
+          <span class="brand-logo__sub">PATISSERIE</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="story.html" class="nav-link">Our Story</a>
+        <a href="menu.html" class="nav-link">Signature Menu</a>
+        <a href="atelier.html" class="nav-link is-active">Atelier 3D</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--burgundy btn--sm header-order-btn" data-open-order>
+          Order Now
+          <span class="bag-count-pill" data-count="0"></span>
+        </button>
+        <button type="button" class="mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-nav-drawer">
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="story.html" class="nav-link">Our Story</a>
+      <a href="menu.html" class="nav-link">Signature Menu</a>
+      <a href="atelier.html" class="nav-link is-active">Atelier 3D</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <button type="button" class="btn btn--burgundy btn--sm" style="width:100%" data-open-order>Order Now</button>
+  </div>
+
+  <main>
+    <!-- Compact Page Hero -->
+    <section class="page-hero page-hero--atelier">
+      <div class="container">
+        <span class="eyebrow eyebrow--flanked">L'Atelier en 3D · Interactive Tour</span>
+        <h1 class="page-hero__title">Inside Our <span class="accent-italic">Atelier Kitchen.</span></h1>
+        <p class="page-hero__copy">
+          Step inside our sunlit patisserie kitchen in Duri Kosambi. Drag to orbit 360°, shift the time of day, and click any station to discover how every batch comes to life.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Atelier Stage + Station Inspector -->
+    <section class="section section--ivory atelier-stage-section">
+      <div class="container">
+        <!-- Station & Lighting Toolbar -->
+        <div class="atelier-toolbar">
+          <div class="atelier-station-pills" role="tablist" aria-label="Atelier Stations">
+            <button type="button" class="filter-pill is-active" data-station-select="overview">Full Atelier</button>
+            <button type="button" class="filter-pill" data-station-select="proofing">01 · Cold Proof</button>
+            <button type="button" class="filter-pill" data-station-select="oven">02 · Deck Oven</button>
+            <button type="button" class="filter-pill" data-station-select="glazing">03 · Glazing Island</button>
+            <button type="button" class="filter-pill" data-station-select="salon">04 · Salon de Thé</button>
+            <button type="button" class="filter-pill" data-station-select="coffret">05 · Coffret Bar</button>
+          </div>
+
+          <div class="atelier-mood-controls" aria-label="Batch Lighting Time">
+            <button type="button" class="mood-pill" data-mood-select="predawn">05:00</button>
+            <button type="button" class="mood-pill is-active" data-mood-select="morning">09:00</button>
+            <button type="button" class="mood-pill" data-mood-select="afternoon">14:00</button>
+            <button type="button" class="mood-pill mood-pill--orbit" id="atelier-auto-orbit" title="Toggle 360° auto-orbit">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              360°
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Viewport + Side Inspector -->
+        <div class="atelier-workspace">
+          <div class="atelier-canvas-card">
+            <div class="atelier-status-bar">
+              <span class="atelier-live-dot" aria-hidden="true"></span>
+              <span id="atelier-mood-status">09:00 · First Morning Batch Freshly Glazed</span>
+            </div>
+
+            <div class="atelier-3d-stage" id="atelier-3d-stage" aria-label="Interactive 3D visualization of AULIÉ Patisserie Atelier Kitchen">
+              <div class="atelier-3d-loading" id="atelier-3d-loading">
+                <span class="atelier-spinner" aria-hidden="true"></span>
+                <span>Preparing Atelier 3D…</span>
+              </div>
+              <div class="atelier-pins-layer" id="atelier-pins-layer"></div>
+            </div>
+
+            <div class="atelier-hint-bar">
+              <span>Drag to rotate · Scroll to zoom · Click any station or numbered pin</span>
+            </div>
+          </div>
+
+          <!-- Station Inspector Panel -->
+          <aside class="atelier-inspector" aria-live="polite">
+            <span class="eyebrow eyebrow--burgundy" id="inspector-eyebrow">ARCHITECTURAL OVERVIEW</span>
+            <h2 class="atelier-inspector__title" id="inspector-title">AULIÉ Flagship Atelier Kitchen</h2>
+
+            <div class="atelier-metrics">
+              <div class="atelier-metric">
+                <span class="atelier-metric__label">Environment</span>
+                <span class="atelier-metric__value" id="inspector-temp">21°C · Salon</span>
+              </div>
+              <div class="atelier-metric">
+                <span class="atelier-metric__label">Ritual Schedule</span>
+                <span class="atelier-metric__value" id="inspector-time">05:00 – 20:00</span>
+              </div>
+            </div>
+
+            <p class="atelier-inspector__desc" id="inspector-desc">
+              Explore our open-concept Parisian patisserie kitchen in Duri Kosambi, Jakarta Barat. Drag to orbit 360°, scroll to zoom, or select any numbered station to glide inside our daily small-batch craft.
+            </p>
+
+            <ul class="atelier-highlights" id="inspector-highlights">
+              <li>24-Hour Cold-Proofed French Butter Brioche</li>
+              <li>Fresh Morning &amp; Afternoon Batches (09:00 &amp; 14:00)</li>
+              <li>Hand-Glazed to Order with Whole Ingredients</li>
+            </ul>
+
+            <div class="atelier-inspector__actions" id="inspector-actions"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Batch Choreography Strip -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow--burgundy">Daily Rhythm</span>
+          <h2 class="section-title">From Pre-Dawn Proof to <span class="accent-italic">Satin Ribbon.</span></h2>
+          <p class="section-subtitle">Click any ritual below to shift the 3D Atelier lighting and glide straight to that station.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <button type="button" class="timeline-card" data-timeline-jump="proofing" data-timeline-mood="predawn">
+            <span class="timeline-card__time">05:00</span>
+            <h3 class="timeline-card__title">24-Hour Cold Proof</h3>
+            <p class="timeline-card__copy">Normandy-butter brioche rounds rest in our 4°C brass proofing chamber before dawn.</p>
+            <span class="timeline-card__link">Inspect Station 01 &rarr;</span>
+          </button>
+
+          <button type="button" class="timeline-card" data-timeline-jump="oven" data-timeline-mood="morning">
+            <span class="timeline-card__time">07:30</span>
+            <h3 class="timeline-card__title">Stone Deck Baking</h3>
+            <p class="timeline-card__copy">Fleur de Sel &amp; Black Truffle Salt Bread caramelize on our 210°C stone deck hearth.</p>
+            <span class="timeline-card__link">Inspect Station 02 &rarr;</span>
+          </button>
+
+          <button type="button" class="timeline-card" data-timeline-jump="glazing" data-timeline-mood="morning">
+            <span class="timeline-card__time">08:30</span>
+            <h3 class="timeline-card__title">Marble Hand-Glazing</h3>
+            <p class="timeline-card__copy">Pistachio crème, toasted kunafa, and 70% dark chocolate ganache dressed on travertine.</p>
+            <span class="timeline-card__link">Inspect Station 03 &rarr;</span>
+          </button>
+
+          <button type="button" class="timeline-card" data-timeline-jump="coffret" data-timeline-mood="afternoon">
+            <span class="timeline-card__time">09:00 &amp; 14:00</span>
+            <h3 class="timeline-card__title">Fresh Batch &amp; Coffrets</h3>
+            <p class="timeline-card__copy">Warm pastries arrive under glass cloches and into hand-tied satin ribbon coffrets.</p>
+            <span class="timeline-card__link">Inspect Station 05 &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boutique Concierge CTA Banner -->
+    <section class="cta-banner">
+      <div class="container">
+        <span class="eyebrow eyebrow--champagne">Boutique Concierge</span>
+        <h2 class="cta-banner__title">Taste What Leaves <span class="accent-italic-light">Our Hearth.</span></h2>
+        <p class="cta-banner__copy">Reserve freshly glazed boxes from our next 09:00 or 14:00 batch directly with our Duri Kosambi concierge.</p>
+        <button type="button" class="btn btn--champagne btn--lg" data-open-order>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Order Your Favorites
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" aria-label="AULIÉ PATISSERIE">
+            <svg class="brand-logo__bow" viewBox="0 0 36 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 12C14.5 6.5 5 5.2 4.5 10.5C4 14.8 11.5 15.2 18 12Z" />
+              <path d="M18 12C21.5 6.5 31 5.2 31.5 10.5C32 14.8 24.5 15.2 18 12Z" />
+              <path d="M17.2 12.6L12.5 22" />
+              <path d="M18.8 12.6L23.5 22" />
+            </svg>
+            <span class="brand-logo__wordmark">
+              <span class="brand-logo__name">AULIÉ PATISSERIE</span>
+            </span>
+          </a>
+          <p class="footer-tagline">A Little Taste of Happiness.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="menu.html">Signature Menu</a></li>
+            <li><a href="atelier.html">Atelier 3D</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect &amp; Order</h3>
+          <div>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @auliepatisserie
+            </a>
+          </div>
+          <a href="#" class="btn btn--outline btn--sm" data-whatsapp-concierge>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp Order
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 AULIÉ PATISSERIE. All Rights Reserved.</span>
+        <span class="footer-bottom__right">Handcrafted Daily</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script type="module" src="atelier3d.js"></script>
+</body>
+</html>
